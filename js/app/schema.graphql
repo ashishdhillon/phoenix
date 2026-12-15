@@ -4514,7 +4514,6 @@ type OAuth2Grant implements Node {
   id: ID!
   user: User!
   clientName: String!
-  isFirstParty: Boolean!
   clientId: String!
   scopes: [String!]!
   createdAt: DateTime!
@@ -6109,6 +6108,11 @@ type Query {
   validateExperimentRunFilterCondition(condition: String!, experimentIds: [ID!]!): ValidationResult!
   node(id: ID!): Node!
   viewer: User
+
+  """
+  The registered name of the OAuth2 client with the given client ID, or null if no such client is registered.
+  """
+  oauth2ClientName(clientId: String!): String
 
   """Saved decisions, newest first."""
   decisions(first: Int = 50, last: Int, after: String, before: String, filter: DecisionFilter, labelIds: [ID!]): DecisionConnection!
