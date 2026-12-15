@@ -411,8 +411,7 @@ def _add_trace_id_to_scores(scores: List[Score], trace_id: Optional[str]) -> Lis
 
 def to_thread(fn: Callable[..., Any]) -> Callable[..., Any]:
     async def wrapper(*args: Any, **kwargs: Any) -> Any:
-        loop = asyncio.get_event_loop()
-        return await loop.run_in_executor(None, lambda: fn(*args, **kwargs))
+        return await asyncio.to_thread(fn, *args, **kwargs)
 
     return wrapper
 
@@ -1792,8 +1791,8 @@ async def async_evaluate_dataframe(
             and passed to each evaluator.
         evaluators: List of evaluators to apply to each row. Input mapping should be
             already bound via `bind_evaluator` or column names should match evaluator input fields.
-        concurrency: Optional number of concurrent consumers. If None, uses AsyncExecutor's default
-            (3).
+        concurrency: Optional positive number of concurrent consumers. If None, uses
+            AsyncExecutor's default (3).
         tqdm_bar_format: Optional format string for the progress bar. If None, use the default
             formatter.
         hide_tqdm_bar: Optional flag to control whether to hide the progress bar. If None, the

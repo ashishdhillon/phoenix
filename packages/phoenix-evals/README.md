@@ -58,6 +58,20 @@ scores = evaluator.evaluate(
 scores[0].pretty_print()
 ```
 
+## Decision models
+
+Use a decision model to classify an input into a fixed set of labels. The result includes label probabilities and, when the provider reports it, confidence. Successful results have no explanation.
+
+```python
+from phoenix.evals import DecisionModel
+from phoenix.evals.metrics import CorrectnessEvaluator
+
+judge = DecisionModel(provider="openai", model="gpt-6-luna")
+evaluator = CorrectnessEvaluator(llm=judge)
+```
+
+This example requires `openai>=3.26.0` and `OPENAI_API_KEY`. See [Configure a decision model](https://arize.com/docs/phoenix/evaluation/how-to-evals/configuring-the-decision-model) for TypeSafe AI setup and result details.
+
 ## Pre-Built Evaluators
 
 The `phoenix.evals.metrics` module provides ready-to-use evaluators for common tasks:
@@ -195,4 +209,3 @@ Join our community to connect with thousands of AI builders:
 - 🐞 Report bugs with [GitHub Issues](https://github.com/Arize-ai/phoenix/issues).
 - 𝕏 Follow us on [𝕏](https://twitter.com/ArizePhoenix).
 - 💼 Follow us on [LinkedIn](https://www.linkedin.com/showcase/113218220).
-- 🗺️ Check out our [roadmap](https://github.com/orgs/Arize-ai/projects/45) to see where we're heading next.
